@@ -1,13 +1,11 @@
 import React from "react";
-import girl from "../assets/img/Pratibha-removebg-preview.png";
-import { FaWhatsapp, FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { BiLogoGmail } from "react-icons/bi";
 import { Element, Link } from "react-scroll";
-import { ReactTyped } from "react-typed";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 
-/* ================== TYPES ================== */
+import girl from "../assets/img/pratibha_gupta.jpeg";
 
 interface SocialIcon {
   icon: React.ReactNode;
@@ -15,181 +13,406 @@ interface SocialIcon {
   label: string;
 }
 
-/* ================== ANIMATIONS ================== */
-
 const containerVariants: Variants = {
-  hidden: { opacity: 1 },
+  hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.12,
     },
   },
 };
 
-const textVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
+const fadeUp: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
   },
 };
 
-/* ================== COMPONENT ================== */
-
 const PortfolioHero: React.FC = () => {
- const socialIcons: SocialIcon[] = [
-  { icon: <FaGithub />, url: "https://github.com/Pratibha-Gupta09", label: "GitHub" },
-  { icon: <FaLinkedinIn />, url: "https://www.linkedin.com/in/pratibha-gupta-36b724274/", label: "LinkedIn" },
-  { icon: <FaWhatsapp />, url: "https://wa.me/917398661842", label: "WhatsApp" },
-  { icon: <BiLogoGmail />, url: "mailto:pratibhaguptaa09@gmail.com", label: "Email" },
-];
+  const socialIcons: SocialIcon[] = [
+    {
+      icon: <FaGithub />,
+      url: "https://github.com/Pratibha-Gupta09",
+      label: "GitHub",
+    },
+    {
+      icon: <FaLinkedinIn />,
+      url: "https://www.linkedin.com/in/pratibha-gupta-36b724274/",
+      label: "LinkedIn",
+    },
+    {
+      icon: <BiLogoGmail />,
+      url: "mailto:pratibhaguptaa09@gmail.com",
+      label: "Email",
+    },
+  ];
 
   return (
     <Element name="home">
-      <section className="min-h-screen flex items-center text-white">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col-reverse md:flex-row items-center gap-10">
+      <section className="relative min-h-screen overflow-hidden text-white">
+        {/* ================= BACKGROUND DECORATION ================= */}
 
-            {/* ================= LEFT CONTENT ================= */}
+        <div className="pointer-events-none absolute right-0 top-1/4 h-72 w-72 rounded-full bg-cyan-400/5 blur-3xl" />
+
+        <div className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-cyan-400/5 blur-3xl" />
+
+        {/* ================= MAIN CONTAINER ================= */}
+
+        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 py-24 sm:px-8 lg:px-10">
+          <div
+            className="
+              grid
+              w-full
+              grid-cols-1
+              items-center
+              gap-12
+              pt-16
+              lg:grid-cols-[1.15fr_0.85fr]
+              lg:gap-16
+              lg:pt-20
+            "
+          >
+            {/* ==================================================
+                PHOTO
+                Mobile: FIRST
+                Desktop: SECOND
+            ================================================== */}
+
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: -25,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: 0.7,
+                ease: "easeOut",
+              }}
+              className="
+                order-1
+                flex
+                justify-center
+                lg:order-2
+                lg:justify-end
+              "
+            >
+              <div
+                className="
+                  relative
+                  w-[270px]
+                  sm:w-[310px]
+                  lg:w-[370px]
+                "
+              >
+                {/* Back Decorative Frame */}
+
+                <div
+                  className="
+                    absolute
+                    inset-0
+                    translate-x-3
+                    translate-y-3
+                    rounded-[1.75rem]
+                    border
+                    border-cyan-400/20
+                    bg-cyan-400/5
+                  "
+                />
+
+                {/* Main Photo Frame */}
+
+                <div
+                  className="
+                    relative
+                    overflow-hidden
+                    rounded-[1.75rem]
+                    border
+                    border-cyan-400/30
+                    bg-[#0b0b0b]
+                  "
+                >
+                  {/* Top Accent */}
+
+                  <div
+                    className="
+                      absolute
+                      left-0
+                      top-0
+                      z-10
+                      h-1
+                      w-20
+                      bg-cyan-400
+                    "
+                  />
+
+                  {/* Photo */}
+
+                  <img
+                    src={girl}
+                    alt="Pratibha Gupta - React Frontend Developer"
+                    className="
+                      h-[350px]
+                      w-full
+                      object-cover
+                      object-top
+                      sm:h-[400px]
+                      lg:h-[460px]
+                    "
+                  />
+
+                  {/* Bottom Gradient */}
+
+                  <div
+                    className="
+                      absolute
+                      bottom-0
+                      left-0
+                      right-0
+                      h-32
+                      bg-gradient-to-t
+                      from-black
+                      via-black/80
+                      to-transparent
+                    "
+                  />
+
+                  {/* Photo Label */}
+
+                  <div
+                    className="
+                      absolute
+                      bottom-0
+                      left-0
+                      z-10
+                      px-5
+                      py-5
+                    "
+                  >
+                    <p
+                      className="
+                        text-xs
+                        font-semibold
+                        uppercase
+                        tracking-[0.2em]
+                        text-cyan-400
+                      "
+                    >
+                      Frontend Developer
+                    </p>
+
+                    <p className="mt-1 text-sm text-gray-300">
+                      React • TypeScript • JavaScript
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* ==================================================
+                CONTENT
+                Mobile: SECOND
+                Desktop: FIRST
+            ================================================== */}
+
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate="show"
-              className="w-full md:w-2/3"
+              className="
+                order-2
+                text-center
+                lg:order-1
+                lg:text-left
+              "
             >
-              <motion.p variants={textVariants} className="text-xl font-semibold">
+              {/* Intro */}
+
+              <motion.p
+                variants={fadeUp}
+                className="
+                  mb-4
+                  text-sm
+                  font-semibold
+                  uppercase
+                  tracking-[0.25em]
+                  text-cyan-400
+                "
+              >
                 Hello, I'm
               </motion.p>
 
+              {/* Name */}
+
               <motion.h1
-                variants={textVariants}
-                whileHover={{ scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 200 }}
-                className="text-4xl md:text-6xl font-extrabold leading-tight
-                hover:text-cyan-400 transition"
+                variants={fadeUp}
+                className="
+                  text-5xl
+                  font-extrabold
+                  leading-[1.05]
+                  tracking-tight
+                  sm:text-6xl
+                  lg:text-[4.5rem]
+                "
               >
-                Pratibha Gupta
+                Pratibha <span className="text-cyan-400">Gupta</span>
               </motion.h1>
 
-              <motion.div
-                variants={textVariants}
-                className="mt-2 text-lg md:text-2xl font-semibold flex gap-2"
+              {/* Role */}
+
+              <motion.h2
+                variants={fadeUp}
+                className="
+                  mt-5
+                  text-2xl
+                  font-bold
+                  text-gray-100
+                  sm:text-3xl
+                  lg:text-[2rem]
+                "
               >
-                <span>And I'm a</span>
-                <span className="text-cyan-400">
-                  <ReactTyped
-                    strings={[
-                      "Web Developer",
-                      "Frontend Developer",
-                      "React Developer",
-                    ]}
-                    typeSpeed={60}
-                    backSpeed={40}
-                    loop
-                  />
-                </span>
-              </motion.div>
+                React Frontend Developer
+              </motion.h2>
+
+              {/* Description */}
 
               <motion.p
-                variants={textVariants}
-                className="mt-4 max-w-xl text-sm md:text-lg opacity-80"
+                variants={fadeUp}
+                className="
+                  mx-auto
+                  mt-5
+                  max-w-xl
+                  text-base
+                  leading-7
+                  text-gray-400
+                  lg:mx-0
+                "
               >
-                I create beautiful and responsive websites using modern web
-                technologies. Focused on performance and user experience —
-                building pixel-perfect interfaces.
+                I build responsive and user-focused web applications using
+                React, TypeScript and modern UI technologies, with a strong
+                focus on clean interfaces and reusable components.
               </motion.p>
 
               {/* ================= BUTTONS ================= */}
+
               <motion.div
-                variants={textVariants}
-                className="mt-6 flex flex-wrap gap-4"
+                variants={fadeUp}
+                className="
+                  mt-8
+                  flex
+                  flex-wrap
+                  justify-center
+                  gap-4
+                  lg:justify-start
+                "
               >
+                {/* View Projects */}
+
                 <Link
-                  to="contact"
+                  to="projects"
                   smooth
                   duration={600}
-                  className="md:w-30 md:h-15 w-18 h-10 rounded-md text-black md:text-lg text-sm flex items-center justify-center font-bold
-                  bg-cyan-400 shadow-[0_0_20px_#15e0e0]
-                  hover:shadow-[0_0_35px_#15e0e0] cursor-pointer"
+                  offset={-70}
+                  className="
+                    cursor-pointer
+                    rounded-lg
+                    bg-cyan-400
+                    px-6
+                    py-3
+                    text-sm
+                    font-bold
+                    text-black
+                    transition-all
+                    duration-300
+                    hover:-translate-y-0.5
+                    hover:bg-cyan-300
+                  "
                 >
-                  Hire Me
+                  View My Work
                 </Link>
 
+                {/* Resume */}
+
                 <a
-                  href="https://wa.me/917398661842" 
-                  className="md:w-35 md:h-15 w-25 h-10 flex items-center justify-center border border-cyan-400 rounded-md
-                  md:text-lg  text-sm font-bold cursor-pointer
-                  hover:bg-cyan-400 hover:text-black
-                  hover:shadow-[0_0_30px_#15e0e0] transition"
+                  href="/Pratibha_Gupta_Resume.pdf"
+                  download="Pratibha_Gupta_Resume.pdf"
+                  className="
+                    rounded-lg
+                    border
+                    border-cyan-400
+                    px-6
+                    py-3
+                    text-sm
+                    font-bold
+                    text-cyan-400
+                    transition-all
+                    duration-300
+                    hover:-translate-y-0.5
+                    hover:bg-cyan-400
+                    hover:text-black
+                  "
                 >
-                  Contact Me
+                  Download Resume
                 </a>
               </motion.div>
 
-              {/* ================= SOCIAL ICONS ================= */}
+              {/* ================= SOCIAL LINKS ================= */}
+
               <motion.div
-                variants={textVariants}
-                className="flex gap-6 mt-6"
+                variants={fadeUp}
+                className="
+                  mt-7
+                  flex
+                  justify-center
+                  gap-3
+                  lg:justify-start
+                "
               >
-                {socialIcons.map((item, index) => (
-                  <motion.a
-                    key={index}
+                {socialIcons.map((item) => (
+                  <a
+                    key={item.label}
                     href={item.url}
+                    target={item.url.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      item.url.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     aria-label={item.label}
-                    whileHover={{ y: -6, scale: 1.1 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="md:p-3 p-2 rounded-full border border-cyan-400
-                    text-cyan-400 md:text-2xl  text-sm flex items-center justify-center
-                    hover:bg-cyan-400 hover:text-black
-                    hover:shadow-[0_0_35px_#15e0e0]"
+                    className="
+                      flex
+                      h-10
+                      w-10
+                      items-center
+                      justify-center
+                      rounded-lg
+                      border
+                      border-gray-700
+                      text-lg
+                      text-gray-300
+                      transition-all
+                      duration-300
+                      hover:-translate-y-1
+                      hover:border-cyan-400
+                      hover:text-cyan-400
+                    "
                   >
                     {item.icon}
-                  </motion.a>
+                  </a>
                 ))}
               </motion.div>
             </motion.div>
-
-            {/* ================= RIGHT IMAGE ================= */}
-            <motion.div
-              className="w-full mt-25 md:w-1/2 flex justify-center items-center"
-              initial={{ opacity: 1 }}
-              animate={{ y: [0, -14, 0] }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-             <motion.img
-  src={girl}
-  alt="Pratibha Profile"
-  initial={{ opacity: 0, scale: 0.8 }}
-  animate={{
-    opacity: 1,
-    scale: 1,
-    y: [0, -14, 0],
-  }}
-  transition={{
-    opacity: { duration: 0.6 },
-    scale: { duration: 0.6 },
-    y: {
-      duration: 4,
-      repeat: Infinity,
-      ease: "easeInOut",
-    },
-  }}
-  whileHover={{ scale: 1.05 }}
-  className="
-    w-60 h-60 md:w-96 md:h-96
-    object-cover rounded-full
-    border-4 border-cyan-400
-    shadow-[0_0_50px_#00FFFF]
-  "
-/>
-
-            </motion.div>
-
           </div>
         </div>
       </section>

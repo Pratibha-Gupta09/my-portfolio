@@ -1,223 +1,314 @@
-import React, { useEffect, useState } from "react";
-import { Element } from "react-scroll";
+import React from "react";
 import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
-import { Formik, Form, Field, ErrorMessage } from "formik";
-import * as Yup from "yup";
-import emailjs from "emailjs-com";
-
-/* ================= TYPES ================= */
-
-interface ContactFormValues {
-  name: string;
-  email: string;
-  phone: string;
-  subject: string;
-  message: string;
-}
-
-/* ================= ANIMATIONS ================= */
-
-const containerVariants: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12 },
-  },
-};
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 25 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-};
-
-/* ================= VALIDATION ================= */
-
-const ContactSchema = Yup.object({
-  name: Yup.string().min(2, "Too short").required("Name is required"),
-  email: Yup.string().email("Invalid email").required("Email is required"),
-  phone: Yup.string()
-    .matches(/^[0-9]{10}$/, "Enter valid phone number")
-    .required("Phone is required"),
-  subject: Yup.string().required("Subject is required"),
-  message: Yup.string()
-    .min(10, "Minimum 10 characters")
-    .required("Message is required"),
-});
-
-/* ================= COMPONENT ================= */
+import { Element } from "react-scroll";
+import {
+  FaEnvelope,
+  FaGithub,
+  FaLinkedinIn,
+  FaPaperPlane,
+} from "react-icons/fa";
 
 const Contact: React.FC = () => {
-  const [status, setStatus] = useState<"success" | "error" | "">("");
-
-  useEffect(() => {
-    if (status) {
-      const timer = setTimeout(() => setStatus(""), 4000);
-      return () => clearTimeout(timer);
-    }
-  }, [status]);
-
   return (
     <Element name="contact">
-      <section className="px-4 py-20 ">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          variants={containerVariants}
-          className="w-full mx-auto flex flex-col items-center"
-        >
-          <motion.h1
-            variants={fadeUp}
-            className="text-center text-4xl font-bold text-white mb-4"
-          >
-            Contact <span className="text-cyan-400">Me</span>
-          </motion.h1>
+      <section className="py-24 text-white sm:py-28">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+          {/* ================= HEADING ================= */}
 
-          <motion.p
-            variants={fadeUp}
-            className="text-center text-gray-400 max-w-2xl mx-auto mb-14"
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+            className="mx-auto max-w-2xl text-center"
           >
-            Feel free to reach out for collaborations or freelance work.
-          </motion.p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
+              Get In Touch
+            </p>
 
-          <div className="flex flex-col md:flex-row items-center w-full md:w-[80%] relative gap-8">
-            {/* ================= LEFT INFO ================= */}
+            <h2 className="text-4xl font-extrabold sm:text-5xl">
+              Let's <span className="text-cyan-400">Connect</span>
+            </h2>
+
+            <p className="mt-5 text-sm leading-7 text-gray-400 sm:text-base">
+              Have a project, opportunity or just want to connect? Feel free to
+              reach out. I'd be happy to hear from you.
+            </p>
+
+            <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-cyan-400" />
+          </motion.div>
+
+          {/* ================= MAIN CONTENT ================= */}
+
+          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+            {/* ================= LEFT ================= */}
+
             <motion.div
-              variants={fadeUp}
-              className="bg-linear-to-br from-cyan-400 to-blue-500 p-10 text-black
-              flex flex-col justify-center items-center text-center
-              md:absolute md:left-0 w-full md:w-[60%] md:min-h-[550px]"
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+              className="
+                rounded-2xl
+                border
+                border-white/10
+                bg-white/[0.02]
+                p-7
+                sm:p-8
+              "
             >
-              <h2 className="text-3xl font-bold mb-4">Get in Touch</h2>
-              <p className="mb-8 text-xl">
-                I’m open to discussing projects or ideas.
+              <h3 className="text-2xl font-bold">Let's talk</h3>
+
+              <p className="mt-4 text-sm leading-7 text-gray-400">
+                I'm currently open to frontend development opportunities,
+                freelance projects and meaningful collaborations.
               </p>
-              <div className="space-y-3 text-lg font-medium">
-                <p>📧 pratibhaguptaa09@gmail.com</p>
-                <p>📍 Noida, Uttar Pradesh</p>
-                <p>📞 +91 7398661842</p>
+
+              {/* Email */}
+
+              <a
+                href="mailto:pratibhaguptaa09@gmail.com"
+                className="
+                  mt-8
+                  flex
+                  items-center
+                  gap-4
+                  rounded-xl
+                  border
+                  border-white/10
+                  bg-white/[0.02]
+                  p-4
+                  transition
+                  duration-300
+                  hover:border-cyan-400/30
+                "
+              >
+                <span
+                  className="
+                    flex
+                    h-11
+                    w-11
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-lg
+                    bg-cyan-400/10
+                    text-cyan-400
+                  "
+                >
+                  <FaEnvelope />
+                </span>
+
+                <div className="min-w-0">
+                  <p className="text-xs text-gray-500">Email</p>
+
+                  <p className="mt-1 truncate text-sm text-gray-200">
+                    pratibhaguptaa09@gmail.com
+                  </p>
+                </div>
+              </a>
+
+              {/* Social Links */}
+
+              <div className="mt-6 flex gap-3">
+                <a
+                  href="https://github.com/Pratibha-Gupta09"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="
+                    flex
+                    h-11
+                    w-11
+                    items-center
+                    justify-center
+                    rounded-lg
+                    border
+                    border-gray-700
+                    text-lg
+                    text-gray-300
+                    transition
+                    duration-300
+                    hover:border-cyan-400
+                    hover:text-cyan-400
+                  "
+                >
+                  <FaGithub />
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/pratibha-gupta-36b724274/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="
+                    flex
+                    h-11
+                    w-11
+                    items-center
+                    justify-center
+                    rounded-lg
+                    border
+                    border-gray-700
+                    text-lg
+                    text-gray-300
+                    transition
+                    duration-300
+                    hover:border-cyan-400
+                    hover:text-cyan-400
+                  "
+                >
+                  <FaLinkedinIn />
+                </a>
               </div>
             </motion.div>
 
             {/* ================= FORM ================= */}
-            <motion.div
-              variants={fadeUp}
-              className="bg-black backdrop-blur-xl p-8 md:p-10 w-full
-              md:w-[50%] md:ml-auto  md:shadow-2xl  shadow-gray-900"
+
+            <motion.form
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+              onSubmit={(e) => e.preventDefault()}
+              className="
+                rounded-2xl
+                border
+                border-white/10
+                bg-white/[0.02]
+                p-7
+                sm:p-8
+              "
             >
-              <Formik<ContactFormValues>
-                initialValues={{
-                  name: "",
-                  email: "",
-                  phone: "",
-                  subject: "",
-                  message: "",
-                }}
-                validationSchema={ContactSchema}
-                onSubmit={(values, { resetForm, setSubmitting }) => {
-                  setStatus("");
-                  emailjs
-                    .send(
-                      import.meta.env.VITE_EMAILJS_SERVICE_ID,
-                      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-                      {...values},
-                      import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-                    )
-                    .then(() => {
-                      setStatus("success");
-                      resetForm();
-                    })
-                    .catch(() => setStatus("error"))
-                    .finally(() => setSubmitting(false));
-                }}
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                {/* Name */}
+
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="mb-2 block text-sm font-medium text-gray-300"
+                  >
+                    Your Name
+                  </label>
+
+                  <input
+                    id="name"
+                    type="text"
+                    placeholder="Enter your name"
+                    className="
+                      w-full
+                      rounded-lg
+                      border
+                      border-white/10
+                      bg-black/20
+                      px-4
+                      py-3
+                      text-sm
+                      text-white
+                      outline-none
+                      placeholder:text-gray-600
+                      transition
+                      duration-300
+                      focus:border-cyan-400/60
+                    "
+                  />
+                </div>
+
+                {/* Email */}
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-2 block text-sm font-medium text-gray-300"
+                  >
+                    Your Email
+                  </label>
+
+                  <input
+                    id="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    className="
+                      w-full
+                      rounded-lg
+                      border
+                      border-white/10
+                      bg-black/20
+                      px-4
+                      py-3
+                      text-sm
+                      text-white
+                      outline-none
+                      placeholder:text-gray-600
+                      transition
+                      duration-300
+                      focus:border-cyan-400/60
+                    "
+                  />
+                </div>
+              </div>
+
+              {/* Message */}
+
+              <div className="mt-5">
+                <label
+                  htmlFor="message"
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  Message
+                </label>
+
+                <textarea
+                  id="message"
+                  rows={6}
+                  placeholder="Tell me about your project or opportunity..."
+                  className="
+                    w-full
+                    resize-none
+                    rounded-lg
+                    border
+                    border-white/10
+                    bg-black/20
+                    px-4
+                    py-3
+                    text-sm
+                    text-white
+                    outline-none
+                    placeholder:text-gray-600
+                    transition
+                    duration-300
+                    focus:border-cyan-400/60
+                  "
+                />
+              </div>
+
+              {/* Submit */}
+
+              <button
+                type="submit"
+                className="
+                  mt-6
+                  inline-flex
+                  items-center
+                  gap-2
+                  rounded-lg
+                  bg-cyan-400
+                  px-6
+                  py-3
+                  text-sm
+                  font-bold
+                  text-black
+                  transition
+                  duration-300
+                  hover:bg-cyan-300
+                "
               >
-                {({ isSubmitting }) => (
-                  <Form className="space-y-5 md:h-[440px]">
-                    {/* INPUTS */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      {[
-                        { name: "name", placeholder: "Full Name" },
-                        { name: "email", placeholder: "Email Address" },
-                        { name: "phone", placeholder: "Phone Number" },
-                        { name: "subject", placeholder: "Subject" },
-                      ].map((field) => (
-                        <div key={field.name} className="relative pb-5">
-                          <Field
-                            name={field.name}
-                            placeholder={field.placeholder}
-                            className="w-full bg-transparent border border-gray-500/40
-                            p-3 rounded-xl text-white placeholder-gray-400
-                            focus:border-cyan-400 outline-none"
-                          />
-                          <div className="absolute left-0 bottom-0 h-4">
-                            <ErrorMessage
-                              name={field.name}
-                              component="p"
-                              className="text-red-400 text-xs"
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* MESSAGE */}
-                    <div className="relative pb-5">
-                      <Field
-                        as="textarea"
-                        name="message"
-                        placeholder="Your Message"
-                        className="w-full bg-transparent border border-gray-500/40
-                        p-3 rounded-xl text-white placeholder-gray-400
-                        min-h-[140px] resize-none
-                        focus:border-cyan-400 outline-none"
-                      />
-                      <div className="absolute left-0 bottom-0 h-4">
-                        <ErrorMessage
-                          name="message"
-                          component="p"
-                          className="text-red-400 text-xs"
-                        />
-                      </div>
-                    </div>
-
-                    {/* BUTTON */}
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-3 rounded-xl font-semibold text-black
-                      bg-linear-to-br from-cyan-400 to-blue-500
-                      hover:opacity-90 transition disabled:opacity-60"
-                    >
-                      {isSubmitting ? "Sending..." : "Send Message"}
-                    </button>
-
-                    {/* STATUS */}
-                    {status && (
-                     <div className="w-full h-5 flex justify-center">
-  {status && (
-    <p
-      className={`text-sm ${
-        status === "success" ? "text-green-400" : "text-red-400"
-      }`}
-    >
-      {status === "success"
-        ? "✅ Message sent successfully!"
-        : "❌ Something went wrong."}
-    </p>
-  )}
-</div>
-
-                    )}
-                  </Form>
-                )}
-              </Formik>
-            </motion.div>
+                <FaPaperPlane size={13} />
+                Send Message
+              </button>
+            </motion.form>
           </div>
-        </motion.div>
+        </div>
       </section>
     </Element>
   );

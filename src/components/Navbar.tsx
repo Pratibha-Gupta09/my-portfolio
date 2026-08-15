@@ -1,108 +1,237 @@
 import { FaBars, FaTimes } from "react-icons/fa";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-scroll";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Scroll background change logic
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) setScrolled(true);
-      else setScrolled(false);
+      setScrolled(window.scrollY > 20);
     };
 
+    handleScroll();
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
+
+  const closeMenu = () => {
+    setOpen(false);
+  };
+
+  const navItems = [
+    { label: "Home", target: "home" },
+    { label: "About", target: "about" },
+    { label: "Skills", target: "skills" },
+    { label: "Projects", target: "projects" },
+    { label: "Contact", target: "contact" },
+  ];
 
   return (
     <header
-      className={`w-full mx-auto fixed top-0 left-0 right-0 flex items-center justify-between 
-      py-2 px-4 z-50 transition-all duration-300
-      ${
-        scrolled
-          ? "bg-black/70 backdrop-blur-md shadow-[0_0_25px_rgba(0,255,255,0.3)]"
-          : "bg-transparent"
-      }`}
+      className={`
+        fixed
+        top-0
+        left-0
+        right-0
+        z-50
+        transition-all
+        duration-300
+        ${
+          scrolled
+            ? "bg-black/90 backdrop-blur-md border-b border-white/10"
+            : "bg-black/70 backdrop-blur-sm"
+        }
+      `}
     >
-      <div className="container mx-auto flex  items-center justify-between">
-      {/* Logo */}
-      <Link
-        to="home"
-        smooth={true}
-        duration={500}
-        className="md:text-6xl text-4xl text-cyan-400 font-bold cursor-pointer"
-      >
-        Pratibha
-      </Link>
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="h-20 flex items-center justify-between">
+          {/* ================= LOGO ================= */}
 
-      {/* Desktop Menu */}
-      <nav className="space-x-6 hidden md:flex text-xl font-semibold items-center">
-        <Link to="home" smooth={true} duration={500} className="cursor-pointer hover:text-cyan-400 ">
-          Home
-        </Link>
-        <Link to="about" smooth={true} duration={500} className="cursor-pointer hover:text-cyan-400 ">
-          About
-        </Link>
-        <Link to="skills" smooth={true} duration={500} className="cursor-pointer hover:text-cyan-400 ">
-          Skills
-        </Link>
-        <Link to="projects" smooth={true} duration={500} className="cursor-pointer hover:text-cyan-400 ">
-          Projects
-        </Link>
-        <Link to="contact" smooth={true} duration={500} className="cursor-pointer hover:text-cyan-400 ">
-          Contact
-        </Link>
-
-        <a
-          href="/Pratibha_Gupta_Resume.pdf"
-          download="Pratibha_Gupta_Resume.pdf"
-          className="ml-4 px-4 py-2 rounded-md text-black text-xl font-bold bg-cyan-400
-          shadow-[0_0_20px_#15e0e0] hover:shadow-[0_0_35px_#15e0e0] transition"
-        >
-          Download CV
-        </a>
-      </nav>
-
-      {/* Hamburger */}
-      <div className="md:hidden text-3xl text-cyan-400" onClick={() => setOpen(true)}>
-        <FaBars />
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`fixed top-0 right-0 w-64 h-full bg-[#0d0d0d] text-white shadow-xl transform 
-        ${open ? "translate-x-0" : "translate-x-full"} transition-transform duration-300 md:hidden`}
-      >
-        <div className="flex justify-end p-5 text-3xl" onClick={() => setOpen(false)}>
-          <FaTimes />
-        </div>
-
-        <nav className="flex flex-col items-start gap-6 px-8 text-lg font-semibold">
-          <Link onClick={() => setOpen(false)} to="home" smooth duration={500}>
-            Home
-          </Link>
-          <Link onClick={() => setOpen(false)} to="about" smooth duration={500}>
-            About
-          </Link>
-          <Link onClick={() => setOpen(false)} to="skills" smooth duration={500}>
-            Skills
-          </Link>
-          <Link onClick={() => setOpen(false)} to="projects" smooth duration={500}>
-            Projects
-          </Link>
-          <Link onClick={() => setOpen(false)} to="contact" smooth duration={500}>
-            Contact
+          <Link
+            to="home"
+            smooth
+            duration={600}
+            className="
+              cursor-pointer
+              text-3xl
+              sm:text-4xl
+              font-extrabold
+              tracking-tight
+              text-cyan-400
+            "
+          >
+            Pratibha
           </Link>
 
-          <button className="mt-4 px-4 py-2 rounded-md text-black text-xl font-bold bg-cyan-400
-            shadow-[0_0_20px_#15e0e0] hover:shadow-[0_0_35px_#15e0e0] transition w-full text-center">
-            Download CV
+          {/* ================= DESKTOP NAV ================= */}
+
+          <nav className="hidden md:flex items-center gap-8">
+            {navItems.map((item) => (
+              <Link
+                key={item.target}
+                to={item.target}
+                spy
+                smooth
+                duration={600}
+                offset={-70}
+                activeClass="text-cyan-400"
+                className="
+                  relative
+                  cursor-pointer
+                  text-[15px]
+                  font-medium
+                  text-gray-300
+                  transition-colors
+                  duration-300
+                  hover:text-white
+                "
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            {/* ================= RESUME ================= */}
+
+            <a
+              href="/Pratibha_Gupta_Resume.pdf"
+              download="Pratibha_Gupta_Resume.pdf"
+              className="
+                ml-2
+                px-5
+                py-2.5
+                rounded-lg
+                bg-cyan-400
+                text-black
+                text-sm
+                font-bold
+                transition-all
+                duration-300
+                hover:bg-cyan-300
+                hover:-translate-y-0.5
+              "
+            >
+              Resume
+            </a>
+          </nav>
+
+          {/* ================= MOBILE BUTTON ================= */}
+
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((prev) => !prev)}
+            className="
+              md:hidden
+              w-10
+              h-10
+              rounded-lg
+              border
+              border-white/10
+              text-cyan-400
+              flex
+              items-center
+              justify-center
+              text-xl
+              hover:border-cyan-400
+              transition
+            "
+          >
+            {open ? <FaTimes /> : <FaBars />}
           </button>
-        </nav>
+        </div>
       </div>
+
+      {/* ================= MOBILE OVERLAY ================= */}
+
+      {open && (
+        <div
+          className="
+            fixed
+            inset-0
+            top-20
+            bg-black/60
+            backdrop-blur-sm
+            md:hidden
+          "
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* ================= MOBILE MENU ================= */}
+
+      <div
+        className={`
+          fixed
+          top-20
+          right-0
+          bottom-0
+          w-[280px]
+          bg-[#0b0b0b]
+          border-l
+          border-white/10
+          md:hidden
+          transition-transform
+          duration-300
+          ${open ? "translate-x-0" : "translate-x-full"}
+        `}
+      >
+        <nav className="flex flex-col px-7 py-8">
+          {navItems.map((item) => (
+            <Link
+              key={item.target}
+              to={item.target}
+              spy
+              smooth
+              duration={600}
+              offset={-70}
+              activeClass="text-cyan-400"
+              onClick={closeMenu}
+              className="
+                py-4
+                border-b
+                border-white/5
+                cursor-pointer
+                text-base
+                font-medium
+                text-gray-300
+                hover:text-cyan-400
+                transition
+              "
+            >
+              {item.label}
+            </Link>
+          ))}
+
+          {/* ================= MOBILE RESUME ================= */}
+
+          <a
+            href="/Pratibha_Gupta_Resume.pdf"
+            download="Pratibha_Gupta_Resume.pdf"
+            onClick={closeMenu}
+            className="
+              mt-7
+              w-full
+              py-3
+              rounded-lg
+              bg-cyan-400
+              text-black
+              text-center
+              font-bold
+              hover:bg-cyan-300
+              transition
+            "
+          >
+            Download Resume
+          </a>
+        </nav>
       </div>
     </header>
   );

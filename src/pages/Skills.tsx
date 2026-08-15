@@ -1,130 +1,303 @@
-import React from "react";
-import { FaHtml5, FaCss3Alt, FaReact, FaNodeJs } from "react-icons/fa";
-import { SiJavascript, SiTailwindcss, SiExpress, SiMongodb,  SiTypescript } from "react-icons/si";
-import { Element } from "react-scroll";
 import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
+import {
+  FaReact,
+  FaJs,
+  FaHtml5,
+  FaCss3Alt,
+  FaBootstrap,
+  FaGitAlt,
+  FaGithub,
+} from "react-icons/fa";
 
-const containerVariants: Variants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-};
+import {
+  SiTypescript,
+  SiTailwindcss,
+  SiMui,
+  SiVite,
+  SiFramer,
+  SiAxios,
+} from "react-icons/si";
 
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
+import { Element } from "react-scroll";
+import type { ReactNode } from "react";
 
-const progressVariants: Variants = {
-  hidden: { width: "0%" },
-  show: (level: number) => ({
-    width: `${level}%`,
-    transition: { duration: 1.2, ease: "easeOut" },
-  }),
-};
-
-
-interface SkillType {
-  id: number;
+interface Skill {
   name: string;
-  icon: React.ReactNode;
-  level: number;
+  icon: ReactNode;
 }
 
-const Skills: React.FC = () => {
-  const skills: SkillType[] = [
-    { id: 1, name: "HTML", icon: <FaHtml5 />, level: 90 },
-    { id: 2, name: "CSS", icon: <FaCss3Alt />, level: 85 },
-    { id: 3, name: "JavaScript", icon: <SiJavascript />, level: 80 },
-    { id: 4, name: "React", icon: <FaReact />, level: 75 },
-    { id: 5, name: "TypeScript", icon: <SiTypescript />, level: 50 },
-    { id: 6, name: "Tailwind CSS", icon: <SiTailwindcss />, level: 85 },
-    { id: 7, name: "Node.js", icon: <FaNodeJs />, level: 70 },
-    { id: 8, name: "Express.js", icon: <SiExpress />, level: 65 },
-    { id: 9, name: "MongoDB", icon: <SiMongodb />, level: 60 },
-  ];
+const coreSkills: Skill[] = [
+  {
+    name: "React",
+    icon: <FaReact />,
+  },
+  {
+    name: "JavaScript",
+    icon: <FaJs />,
+  },
+  {
+    name: "TypeScript",
+    icon: <SiTypescript />,
+  },
+];
 
+const uiSkills: Skill[] = [
+  {
+    name: "HTML5",
+    icon: <FaHtml5 />,
+  },
+  {
+    name: "CSS3",
+    icon: <FaCss3Alt />,
+  },
+  {
+    name: "Tailwind CSS",
+    icon: <SiTailwindcss />,
+  },
+  {
+    name: "Bootstrap",
+    icon: <FaBootstrap />,
+  },
+  {
+    name: "Material UI",
+    icon: <SiMui />,
+  },
+];
+
+const tools: Skill[] = [
+  {
+    name: "Git",
+    icon: <FaGitAlt />,
+  },
+  {
+    name: "GitHub",
+    icon: <FaGithub />,
+  },
+  {
+    name: "Vite",
+    icon: <SiVite />,
+  },
+  {
+    name: "Framer Motion",
+    icon: <SiFramer />,
+  },
+  {
+    name: "Axios",
+    icon: <SiAxios />,
+  },
+];
+
+const SkillItem = ({ skill }: { skill: Skill }) => {
+  return (
+    <motion.div
+      whileHover={{
+        y: -4,
+      }}
+      transition={{
+        duration: 0.2,
+      }}
+      className="
+        flex
+        items-center
+        gap-3
+        rounded-xl
+        border
+        border-white/10
+        bg-white/[0.02]
+        px-4
+        py-3
+        transition-colors
+        duration-300
+        hover:border-cyan-400/30
+      "
+    >
+      <span className="text-xl text-cyan-400">{skill.icon}</span>
+
+      <span className="text-sm font-medium text-gray-200">{skill.name}</span>
+    </motion.div>
+  );
+};
+
+const SkillGroup = ({
+  title,
+  description,
+  skills,
+}: {
+  title: string;
+  description: string;
+  skills: Skill[];
+}) => {
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+        y: 25,
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{
+        once: true,
+        amount: 0.2,
+      }}
+      transition={{
+        duration: 0.5,
+      }}
+      className="
+        rounded-2xl
+        border
+        border-white/10
+        bg-white/[0.02]
+        p-6
+        sm:p-7
+      "
+    >
+      <h3 className="text-xl font-bold text-white">{title}</h3>
+
+      <p className="mt-2 text-sm leading-6 text-gray-500">{description}</p>
+
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {skills.map((skill) => (
+          <SkillItem key={skill.name} skill={skill} />
+        ))}
+      </div>
+    </motion.div>
+  );
+};
+
+const Skills = () => {
   return (
     <Element name="skills">
-      <section className="min-h-screen text-white py-10 px-6 flex items-center">
-        <div className="md:max-w-[80%] mx-auto w-full">
-
+      <section className="relative py-24 sm:py-28 text-white">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
           {/* ================= HEADING ================= */}
-          <motion.h2
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="text-4xl font-bold text-center mb-16"
-          >
-            My <span className="text-cyan-400">Skills</span>
-          </motion.h2>
 
           <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="w-full flex flex-col md:flex-row gap-12 md:gap-20"
+            initial={{
+              opacity: 0,
+              y: 25,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.3,
+            }}
+            transition={{
+              duration: 0.6,
+            }}
+            className="text-center"
           >
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
+              My toolkit
+            </p>
 
-            {/* ================= LEFT: ICONS ================= */}
-            <motion.div
-              variants={containerVariants}
-              className="md:w-1/2 grid grid-cols-2  md:grid-cols-3 gap-10"
-            >
-              {skills.map((skill) => (
-                <motion.div
-                    key={skill.id}
-                    variants={fadeUp}
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                    className="flex flex-col items-center justify-center p-6 border border-cyan-400 rounded-xl
-                  hover:bg-cyan-400 hover:text-black
-                    shadow-[0_0_15px_#00FFFF]"
-                  >
-                  <div  aria-label={skill.name} className="text-4xl mb-3">{skill.icon}</div>
-                  <p className="font-semibold">{skill.name}</p>
-                </motion.div>
+            <h2 className="text-4xl font-extrabold sm:text-5xl">
+              Skills & <span className="text-cyan-400">Technologies</span>
+            </h2>
 
-              ))}
-            </motion.div>
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
+              Technologies I use to build responsive interfaces, reusable React
+              components and modern web applications.
+            </p>
 
-            {/* ================= RIGHT: PROGRESS ================= */}
-            <motion.div
-              variants={containerVariants}
-              className="md:w-1/2 space-y-6"
-            >
-              {skills.map((skill) => (
-                <motion.div key={skill.id} variants={fadeUp}>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-medium">{skill.name}</span>
-                    <span className="text-cyan-400">{skill.level}%</span>
-                  </div>
-
-                  <div className="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
-                    <motion.div
-                      custom={skill.level}
-                      variants={progressVariants}
-                      initial="hidden"
-                      whileInView="show"
-                      viewport={{ once: true }}
-                      className="bg-cyan-400 h-3 rounded-full"
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-
+            <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-cyan-400" />
           </motion.div>
+
+          {/* ================= SKILL GROUPS ================= */}
+
+          <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {/* CORE */}
+
+            <SkillGroup
+              title="Core Frontend"
+              description="The technologies I focus on most in my frontend development work."
+              skills={coreSkills}
+            />
+
+            {/* UI */}
+
+            <SkillGroup
+              title="UI & Styling"
+              description="Tools I use to create responsive and polished user interfaces."
+              skills={uiSkills}
+            />
+          </div>
+
+          {/* ================= TOOLS ================= */}
+
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 25,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.2,
+            }}
+            transition={{
+              duration: 0.5,
+              delay: 0.1,
+            }}
+            className="
+              mt-6
+              rounded-2xl
+              border
+              border-white/10
+              bg-white/[0.02]
+              p-6
+              sm:p-7
+            "
+          >
+            <h3 className="text-xl font-bold text-white">Tools & Libraries</h3>
+
+            <p className="mt-2 text-sm leading-6 text-gray-500">
+              Supporting tools and libraries I use across my projects.
+            </p>
+
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+              {tools.map((skill) => (
+                <SkillItem key={skill.name} skill={skill} />
+              ))}
+            </div>
+          </motion.div>
+
+          {/* ================= API NOTE ================= */}
+
+          <motion.p
+            initial={{
+              opacity: 0,
+            }}
+            whileInView={{
+              opacity: 1,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 0.5,
+              delay: 0.2,
+            }}
+            className="
+              mx-auto
+              mt-8
+              max-w-2xl
+              text-center
+              text-xs
+              leading-6
+              text-gray-500
+            "
+          >
+            I also have hands-on experience integrating REST APIs into React
+            applications using Axios.
+          </motion.p>
         </div>
       </section>
     </Element>
